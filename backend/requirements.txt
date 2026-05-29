@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+qdrant-client
+langchain
+langchain-openai
+langchain-community
+langgraph
+sentence-transformers
+openai-whisper
+yt-dlp
+instaloader
+python-dotenv
+httpx
+pydantic
