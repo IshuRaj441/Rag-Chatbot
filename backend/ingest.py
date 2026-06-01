@@ -88,8 +88,8 @@ async def run_ingest(youtube_url: str, instagram_url: str) -> Dict[str, Any]:
         return {
             "job_id": job_id,
             "status": "completed",
-            "video_a": video_a.dict(),
-            "video_b": video_b.dict(),
+            "video_a": video_a.model_dump(),
+            "video_b": video_b.model_dump(),
             "chunks_stored": chunks_stored,
             "transcript_stats": {
                 "youtube_length": len(youtube_transcript),
@@ -109,49 +109,3 @@ async def run_ingest(youtube_url: str, instagram_url: str) -> Dict[str, Any]:
             "video_b": None,
             "chunks_stored": 0
         }
-
-
-async def test_ingestion():
-    """Test the ingestion pipeline with sample URLs"""
-    # Sample URLs (these won't actually work without real videos)
-    youtube_url = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-    instagram_url = "https://www.instagram.com/reel/Cxample123/"
-    
-    print("Testing ingestion pipeline...")
-    print(f"YouTube URL: {youtube_url}")
-    print(f"Instagram URL: {instagram_url}")
-    
-    try:
-        result = await run_ingest(youtube_url, instagram_url)
-        print(f"\nIngestion result:")
-        print(f"Job ID: {result['job_id']}")
-        print(f"Status: {result['status']}")
-        
-        if result['status'] == 'completed':
-            print(f"\nVideo A (YouTube):")
-            print(f"  Title: {result['video_a']['title']}")
-            print(f"  Creator: {result['video_a']['creator']}")
-            print(f"  Views: {result['video_a']['views']}")
-            print(f"  Engagement Rate: {result['video_a']['engagement_rate']}%")
-            
-            print(f"\nVideo B (Instagram):")
-            print(f"  Title: {result['video_b']['title']}")
-            print(f"  Creator: {result['video_b']['creator']}")
-            print(f"  Views: {result['video_b']['views']}")
-            print(f"  Engagement Rate: {result['video_b']['engagement_rate']}%")
-            
-            print(f"\nChunks stored: {result['chunks_stored']}")
-            if 'transcript_stats' in result:
-                stats = result['transcript_stats']
-                print(f"YouTube transcript: {stats['youtube_length']} chars, {stats['youtube_chunks']} chunks")
-                print(f"Instagram transcript: {stats['instagram_length']} chars, {stats['instagram_chunks']} chunks")
-        else:
-            print(f"Error: {result.get('error', 'Unknown error')}")
-            
-    except Exception as e:
-        print(f"Test failed: {e}")
-
-
-if __name__ == "__main__":
-    # Run test
-    asyncio.run(test_ingestion())

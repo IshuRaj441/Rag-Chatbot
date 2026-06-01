@@ -122,7 +122,8 @@ async def extract_instagram_metadata(url: str) -> Dict[str, Any]:
         video_view_count = post.video_view_count if hasattr(post, 'video_view_count') else 0
         likes = post.likes if hasattr(post, 'likes') else 0
         comments = post.comments if hasattr(post, 'comments') else 0
-        date = post.date_utc.isoformat() if post.date_utc else datetime.now().isoformat()
+        date_obj = post.date_utc if post.date_utc else datetime.now()
+        date = date_obj.isoformat()[:10] if hasattr(date_obj, 'isoformat') else str(date_obj)[:10]
         video_duration = post.video_duration if hasattr(post, 'video_duration') else 0
         
         # Extract hashtags from caption
@@ -239,24 +240,3 @@ async def transcribe_video(url: str, video_id: str) -> str:
 
 
 # Test functions
-if __name__ == "__main__":
-    # Test the functions
-    async def test():
-        # Test with a sample YouTube URL
-        youtube_url = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-        print("Testing YouTube metadata extraction...")
-        youtube_meta = await extract_youtube_metadata(youtube_url)
-        print(f"YouTube Metadata: {json.dumps(youtube_meta, indent=2)}")
-        
-        # Test with a sample Instagram URL (this will likely fail without login)
-        instagram_url = "https://www.instagram.com/reel/Cxample123/"
-        print("\nTesting Instagram metadata extraction...")
-        instagram_meta = await extract_instagram_metadata(instagram_url)
-        print(f"Instagram Metadata: {json.dumps(instagram_meta, indent=2)}")
-        
-        # Note: Transcription test would require actual video download
-        # print("\nTesting transcription...")
-        # transcript = await transcribe_video(youtube_url, "test_video")
-        # print(f"Transcript sample: {transcript[:200]}...")
-    
-    asyncio.run(test())
